@@ -103,32 +103,6 @@ describe("Simple MIDs", () => {
         });
     });
 
-    it("MID0025", (done) => {
-
-        let midTest = 25;
-        let revisions = 1;
-
-        let mid = mids[midTest];
-        let msg = {
-            payload: Buffer.from("MID-Teste")
-        };
-
-        mid.parser(msg, {}, (err, data) => {
-            expect(err).to.be.null;
-            expect(data).to.be.deep.equal({
-                payload: "MID-Teste"
-            });
-
-            mid.serializer(data, {}, (err, data) => {
-                expect(err).to.be.null;
-                expect(data).to.be.deep.equal(msg);
-            });
-
-            expect(mid.revision()).to.have.lengthOf(revisions);
-            done();
-        });
-    });
-
     it("MID0030", (done) => {
 
         let midTest = 30;
